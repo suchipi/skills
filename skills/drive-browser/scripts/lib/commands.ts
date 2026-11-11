@@ -29,6 +29,7 @@ import {
 import { browserCommands } from "./browser-commands.ts";
 import { requestCommand } from "./rpc.ts";
 import { parseFlags } from "./flags.ts";
+import { refuseBlockedUrl } from "./blocked-hosts.ts";
 import { UserError, describeError } from "./errors.ts";
 import type { DaemonOptions } from "./daemon.ts";
 
@@ -143,6 +144,7 @@ async function up(argv: string[]): Promise<void> {
   if (!/^[1-9]\d{1,4}x[1-9]\d{1,4}$/.test(size)) {
     throw new UserError(`--size must look like 1280x800 (got '${size}')`);
   }
+  if (flags.url) refuseBlockedUrl(flags.url);
   if (liveSession()) {
     throw new UserError("a browser is already running (use 'down' to close it)");
   }

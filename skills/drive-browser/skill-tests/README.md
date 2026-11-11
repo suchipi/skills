@@ -17,7 +17,7 @@ Some of what this skill does can only be judged by *looking* at a screenshot (di
 - Tests 01-07 run headless (the default). [08](08-tabs-and-headful.md) passes `--headful`, so it opens a real window on your screen.
 - Each test ends with a **Cleanup** block. After finishing everything, remove the leftovers (this also serves as a hard reset at any point):
   ```sh
-  for n in 00 01 02 03 04 05 06 07 08 09 10; do
+  for n in 00 01 02 03 04 05 06 07 08 09 10 11; do
     DRIVE_BROWSER_WORK=.tmp/drive-browser-$n \
       skills/drive-browser/scripts/drive-browser.ts destroy
   done
@@ -39,3 +39,4 @@ Some of what this skill does can only be judged by *looking* at a screenshot (di
 | [08-tabs-and-headful](08-tabs-and-headful.md) | `pages` / `use` tab switching; headful mode renders |
 | [09-firefox](09-firefox.md) | `up --browser firefox` drives Firefox; documented differences hold |
 | [10-error-handling](10-error-handling.md) | Bad input is reported cleanly and never kills the daemon |
+| [11-blocked-hosts](11-blocked-hosts.md) | tcrf.net is refused by `goto` / `up --url` and blocked inside both browsers |

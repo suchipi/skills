@@ -16,6 +16,7 @@ import type {
 import { WORK, workPath } from "./paths.ts";
 import { loadPuppeteer, readSession, writeSession } from "./session.ts";
 import { parseFlags } from "./flags.ts";
+import { refuseBlockedUrl } from "./blocked-hosts.ts";
 import { UserError } from "./errors.ts";
 
 export interface CommandContext {
@@ -84,6 +85,7 @@ export type BrowserCommand = (argv: string[], context: CommandContext) => Promis
 
 const goto: BrowserCommand = async (argv, { browser, out }) => {
   const url = required(argv[0], "goto needs a url");
+  refuseBlockedUrl(url);
   const page = await activePage(browser);
   await page.goto(/^[a-z]+:\/\//i.test(url) ? url : `https://${url}`, { waitUntil: "domcontentloaded" });
   out(`${page.url()}  ${await page.title()}`);

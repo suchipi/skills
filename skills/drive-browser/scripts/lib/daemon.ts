@@ -12,6 +12,7 @@ import type { Browser, ChromeReleaseChannel, ConsoleMessage, Dialog, HTTPRequest
 import { CONSOLE_LOG, CONSOLE_LOG_MAX_BYTES, PROTOCOL_TIMEOUT, SESSION, SOCKET } from "./paths.ts";
 import { isRunning, loadPuppeteer, readSession, writeSession, type BrowserKind } from "./session.ts";
 import { browserCommands } from "./browser-commands.ts";
+import { CHROME_BLOCK_ARG, FIREFOX_BLOCK_PREFS } from "./blocked-hosts.ts";
 import { describeError } from "./errors.ts";
 import { serve } from "./rpc.ts";
 
@@ -120,7 +121,8 @@ async function main(options: DaemonOptions): Promise<void> {
     headless: options.headless,
     userDataDir: options.profile,
     defaultViewport: options.headless && !firefox ? { width, height } : null,
-    args: firefox ? [`--width=${width}`, `--height=${height}`] : [`--window-size=${width},${height}`],
+    args: firefox ? [`--width=${width}`, `--height=${height}`] : [`--window-size=${width},${height}`, CHROME_BLOCK_ARG],
+    ...(firefox ? { extraPrefsFirefox: FIREFOX_BLOCK_PREFS } : {}),
     // Default is 180s: long enough that a wedged page looks like a hang.
     protocolTimeout: PROTOCOL_TIMEOUT,
     ...(options.channel ? { channel: options.channel } : {}),

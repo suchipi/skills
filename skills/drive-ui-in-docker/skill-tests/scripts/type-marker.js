@@ -7,7 +7,12 @@ Mouse.moveTo(350, 250);
 sleep.sync(200);
 Mouse.click();
 sleep.sync(200);
-Keyboard.type("echo SKILLTEST_DRIVE_OK");
+// We don't pass "_" to Keyboard.type because it types "_" as "-" (see SKILL.md).
+Keyboard.type("echo SKILLTEST");
+Keyboard.hold(Key.LEFT_SHIFT); Keyboard.tap(Key.MINUS); Keyboard.release(Key.LEFT_SHIFT);
+Keyboard.type("DRIVE");
+Keyboard.hold(Key.LEFT_SHIFT); Keyboard.tap(Key.MINUS); Keyboard.release(Key.LEFT_SHIFT);
+Keyboard.type("OK");
 sleep.sync(200);
 Keyboard.tap(Key.ENTER);
 sleep.sync(300);

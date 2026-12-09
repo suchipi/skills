@@ -8,7 +8,7 @@
 
 ```sh
 D=skills/drive-ui-in-docker/scripts/drive-ui-in-docker
-$D build          # slow the first time (pulls node:20 + suchipi/novnc, npm install)
+$D build          # slow the first time (pulls node:20 + ubuntu:24.04, npm install; on arm64 also compiles suchibot's native modules)
 ```
 
 ## Verify (deterministic)

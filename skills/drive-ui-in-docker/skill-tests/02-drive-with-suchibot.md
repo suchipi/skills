@@ -26,7 +26,7 @@ $D shot 02-after.png
 ## Verify
 
 - Deterministic: `run exit=0` and `elapsed` is a few seconds (**not** ~25 - that would mean `timeout` killed a hung process → regression).
-- Visual: **Read** `.tmp/drive-ui-in-docker/02-after.png` - expect the terminal to show the typed command and its output line **`SKILLTEST_DRIVE_OK`**.
+- Visual: **Read** `.tmp/drive-ui-in-docker/02-after.png` - expect the terminal to show the typed command and its output line **`SKILLTEST_DRIVE_OK`**. The script types each `_` with the Shift+key workaround from SKILL.md, so `SKILLTEST-DRIVE-OK` means that workaround stopped working.
 
 ## Cleanup
 

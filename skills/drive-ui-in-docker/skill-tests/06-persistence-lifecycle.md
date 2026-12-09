@@ -17,7 +17,7 @@ $D exec sh -c 'echo appdata > /persist-marker'   # simulate an installed app / s
 
 $D down                                      # STOP (must preserve)
 $D status                                    # expect: stopped - 'up' to resume
-docker ps -a --filter name=^drive-ui-in-docker$ --format '{{.Status}}'   # expect: Exited (...)
+docker ps -a --filter "name=^$DRIVE_UI_IN_DOCKER_NAME\$" --format '{{.Status}}'   # expect: Exited (...)
 
 $D up                                        # RESUME (no WxH)
 echo "after resume: $($D exec cat /persist-marker 2>/dev/null || echo MISSING)"

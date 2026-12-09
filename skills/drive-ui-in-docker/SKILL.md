@@ -22,8 +22,8 @@ Everything is coordinated by one helper CLI: `scripts/drive-ui-in-docker`. All c
 
 ## Architecture
 
-- **Base image `suchipi/novnc`**: runs `Xvnc :0` (VNC on port **5900**, no auth), `fluxbox`, and `noVNC` (web on port **8080**). `DISPLAY=:0`.
-- **This skill's Dockerfile** extends it with Node + **suchibot** (input) and **ffmpeg / vncsnapshot / imagemagick** (capture). suchibot uses nut.js + uiohook-napi, so it **must run inside the container** where the X server is.
+- **Base `suchipi/novnc`**: runs `Xvnc :0` (VNC on port **5900**, no auth), `fluxbox`, and `noVNC` (web on port **8080**). `DISPLAY=:0`. The published image is amd64-only, so this skill's Dockerfile rebuilds it from [suchipi/docker-novnc](https://github.com/suchipi/docker-novnc) and the image runs natively on both amd64 and arm64.
+- **This skill's Dockerfile** extends it with Node + **suchibot** (input) and **ffmpeg / vncsnapshot / imagemagick** (capture). suchibot uses nut.js + uiohook-napi, so it **must run inside the container** where the X server is. Their published Linux binaries are x86-64 only, so on arm64 `build` compiles both from source.
 - The human can watch live at **http://localhost:8080/** while you drive.
 
 ## Quick start
@@ -82,11 +82,21 @@ Mouse.getPosition();           // -> {x, y}
 
 Keyboard.tap(Key.ENTER);       // single key
 Keyboard.hold(Key.LEFT_CONTROL); Keyboard.tap(Key.A); Keyboard.release(Key.LEFT_CONTROL); // Ctrl+A
-Keyboard.type("some text", 20);// optional per-char delay ms
+Keyboard.type("some text", 20);// optional per-char delay ms; mistypes Shift symbols (see below)
 
 Screen.getSize();              // -> {width, height}
 sleep.sync(200);               // blocking pause (use between actions)
 ```
+
+**`Keyboard.type` mistypes symbols that need Shift.** It only holds Shift for uppercase letters, so any other character that needs Shift on a US keyboard comes out as the unshifted character on the same key, or not at all: `_` types `-`, `!` types `1`, `:` types `;`, `?` types `/`, `+` types `=`, `~` types `` ` ``, and `"` types nothing. Letters, digits, spaces and unshifted punctuation type correctly. To type a shifted symbol, hold Shift and tap its base key:
+
+```js
+Keyboard.type("my");
+Keyboard.hold(Key.LEFT_SHIFT); Keyboard.tap(Key.MINUS); Keyboard.release(Key.LEFT_SHIFT);
+Keyboard.type("name");         // -> my_name
+```
+
+The cause is `toggleKey` in [libnut](https://github.com/suchipi/libnut-core/blob/v2.7.1/src/linux/keypress.c), suchibot's Linux input backend, which adds Shift only when `isupper(c)`.
 
 **`Key` names** - the complete enum. Modifiers are side-specific (`LEFT_CONTROL`, not `CONTROL`); `ANY` is for `on*` listeners only.
 

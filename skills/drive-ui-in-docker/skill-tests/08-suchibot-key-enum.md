@@ -12,7 +12,7 @@ Dump the enum from the image and check each key appears inside the delimited key
 SKILL=skills/drive-ui-in-docker/SKILL.md
 section=$(awk '/KEY-LIST-START/{f=1;next} /KEY-LIST-END/{f=0} f' "$SKILL")
 missing=""
-for k in $(docker run --rm --entrypoint node drive-ui-in-docker:latest \
+for k in $(docker run --rm --entrypoint node "${DRIVE_UI_IN_DOCKER_IMAGE:-drive-ui-in-docker:latest}" \
              -e 'console.log(Object.keys(require("suchibot").Key).join("\n"))' 2>/dev/null); do
   printf '%s\n' "$section" | grep -qw -- "$k" || missing="$missing $k"
 done

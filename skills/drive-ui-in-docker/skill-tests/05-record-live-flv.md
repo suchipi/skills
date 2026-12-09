@@ -20,7 +20,7 @@ sleep 3
 
 $D record-start 05-demo.flv
 $D run $T/type-marker.js >/dev/null 2>&1            # ~1.5s of activity while recording
-s1=$(stat -c%s $W/05-demo.flv)
+s1=$(wc -c < $W/05-demo.flv | tr -d ' ')
 
 # --- MID-RECORDING (recorder still running): the file must already be valid ---
 ffprobe -v error -show_entries 'format=format_name : stream=codec_name,width,height' \
@@ -28,7 +28,7 @@ ffprobe -v error -show_entries 'format=format_name : stream=codec_name,width,hei
 ffmpeg -v error -y -i $W/05-demo.flv -frames:v 1 $W/05-midframe.png    # decode a frame from the live file
 
 $D run $T/type-marker.js >/dev/null 2>&1           # more activity
-s2=$(stat -c%s $W/05-demo.flv)
+s2=$(wc -c < $W/05-demo.flv | tr -d ' ')
 echo "grew during recording: ${s1}B -> ${s2}B"
 
 $D record-stop

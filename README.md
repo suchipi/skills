@@ -30,6 +30,16 @@ Leave review comments on a Markdown file in your browser, then have Claude addre
 
 This skill only runs when you invoke it, so Claude won't start it on its own. Requires **Node >= 20.11**, git, and npm. markdown-commenter is cloned from GitHub on first use.
 
+### `explain-diff`
+
+Turn a code change, diff, branch, or PR into a single self-contained HTML page that teaches it. The page has a background section for readers new to the code, an intuition section built on toy examples and HTML diagrams, a walkthrough of the code changes, a glossary, and a five-question interactive quiz. Claude saves it outside the repo with a date-prefixed filename, like `/tmp/2026-01-12-explanation-<slug>.html`.
+
+This skill is derived from other people's work:
+
+- [Geoffrey Litt](https://github.com/geoffreylitt) wrote the original [`explain-diff` skill](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524), which supplies the whole page structure and format guidance.
+- The Glossary section follows a [suggestion by happytomatoe](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6288940#gistcomment-6288940).
+- The "Quiz quality" rules are adapted from [yudhiesh-oc's version](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6255388#gistcomment-6255388), which addressed feedback from [Butanium](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6239202#gistcomment-6239202) (the correct answer was always the longest) and [fm1randa](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6245051#gistcomment-6245051) (it was usually in the same position).
+
 ## Installation
 
 Run these inside Claude Code:

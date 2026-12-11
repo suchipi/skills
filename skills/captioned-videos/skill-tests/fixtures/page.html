@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>captioned-videos fixture</title>
+    <style>
+      body {
+        font: 16px sans-serif;
+        margin: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixture</h1>
+    <label>Name <input aria-label="Name" /></label>
+    <button id="save">Save</button>
+    <p id="status"></p>
+    <script>
+      document.getElementById("save").addEventListener("click", () => {
+        document.getElementById("status").textContent =
+          `Saved ${document.querySelector("input").value}`;
+      });
+    </script>
+  </body>
+</html>

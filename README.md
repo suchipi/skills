@@ -40,6 +40,12 @@ This skill is derived from other people's work:
 - The Glossary section follows a [suggestion by happytomatoe](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6288940#gistcomment-6288940).
 - The "Quiz quality" rules are adapted from [yudhiesh-oc's version](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6255388#gistcomment-6255388), which addressed feedback from [Butanium](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6239202#gistcomment-6239202) (the correct answer was always the longest) and [fm1randa](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524?permalink_comment_id=6245051#gistcomment-6245051) (it was usually in the same position).
 
+### `captioned-videos`
+
+Record short demo videos of how something behaves in a web app, one video per behavior, for a designer or reviewer to watch. A pink dot follows the mouse so the viewer can see what's about to be clicked, and a caption at the bottom says in one sentence what each step shows. Claude plans the list of videos, does setup like logging in off camera, writes a puppeteer script per video, and checks every finished video with a contact sheet of its frames before handing over the paths. It builds on `drive-browser`, which runs the browser.
+
+Requires **Node >= 22.12** and an `ffmpeg` built with libx264. The videos come out as H.264 `.mp4` files, so QuickTime and most other players can open them.
+
 ## Installation
 
 Run these inside Claude Code:
